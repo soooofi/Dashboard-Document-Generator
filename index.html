@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style4.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    
+    
+    <div id="content-container">
+        <div id="print-header">
+            <img src="./logo.png" alt="Brand Logo">
+        </div>
+     <div id="heading">
+        <h1>GL PTD Drill Dashboard</h1></div><div id="description">
+                <p class="dashboard-description">This dashboard provides information about how your customers are paying their invoices and bills during a fiscal period. It shows a consolidated overview of the customer payments.
+
+                    The dashboard shows the customer payment scorecards such as outstanding amount, receipt amount and total receipts. Users can explore trends, patterns and anomalies in customer payments, helping them optimize the cash flow while maintaining good customer relationships. This also has key metrics like average payment days which shows the average number of days it takes for customer to make the payment, average receipt amount which shows the average payment amount for that fiscal period, days sales outstanding(DSO) which tells the average days it takes to collect payment after a sale, collection effectiveness index(CEI) which shows how efficiently a company is collecting it's accounts receivables and times paid before due date which helps in identifying the payment punctuality. These metrics can be used in identifying a pattern, review individual customer accounts and take action for the customer payment behavior.</p>       
+            </div>
+            <div id="tab">
+                <h2>Tab1<i class="fa-solid fa-chevron-right"></i></h2>
+            </div>
+            <div class="container">
+                <table id="table" border="1" cellpadding = "5"
+                    <thead>
+                        <tr>
+                            <th width = "30%">Chart Name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody><tr>
+                    <td> GL Insights Balance Segments Header </td>
+                    <td class="chrt_desc">GL Insights Balance Segments Header</td>
+                </tr><tr>
+                    <td> GL Balancing Segment By Ptd </td>
+                    <td class="chrt_desc">This scorecard provides a two-level drill-down capability, encompassing Receipt Amount analysis across key dimensions.
+                         The initial level includes Receipt Amount by Application Status, Receipt Status, Receipt Method, and Customer Name, offering a comprehensive overview of how receipts are distributed among these categories. We can further delve into these charts to access granular insights through the Receipt Details, which provides in-depth, detailed information about individual receipts.</td>
+                </tr><tr>
+                    <td> GL Insights Header </td>
+                    <td class="chrt_desc">GL Insights Header</td>
+                </tr><tr>
+                    <td> GL Natural Accounts by Ptd </td>
+                    <td class="chrt_desc">GL Natural Accounts by Ptd</td>
+                </tr><tr>
+                    <td> GL Cost center Accounts by Ptd </td>
+                    <td class="chrt_desc">GL Cost center Accounts by Ptd</td>
+                </tr><tr>
+                    <td> GL Insights PTD Kpi </td>
+                    <td class="chrt_desc">GL Insights PTD Kpi</td>
+                </tr><tr>
+                    <td> GL Insights Cost Centes Header </td>
+                    <td class="chrt_desc">GL Insights Cost Centes Header</td>
+                </tr><tr>
+                    <td> GL Insights Natural Accounts Header </td>
+                    <td class="chrt_desc">GL Insights Natural Accounts Header</td>
+                </tr></tbody>
+        </table>
+    </div> 
+    <div id="print-header">
+        <img src="./logo.png" alt="Brand Logo">
+    </div>
+    <div id="heading">
+        <h1>GL Journals Status</h1></div><div id="description">
+                <p class="dashboard-description">The reminders show critical information on customer payments such as # of unapplied receipts, # of unidentified receipts, # of on-account receipts, # of receipts which are not cleared, # of due receipts and the # of receipts stuck in interface.
+
+                    A comprehensive set of filters, and drill-down capabilities empowers users to tailor the dashboard's view to their specific needs. By selecting a specific fiscal period, business unit, customers, or other relevant parameters, users can dive deeper into the data and gain valuable insights. It serves as a valuable tool for accounts receivables department and it's executives. The fiscal period is derived from the accounting date on the receipt. Continuously.</p>          
+                 </div>
+            <div id="tab">
+                <h2>Tab1<i class="fa-solid fa-chevron-right"></i></h2>
+            </div>
+            <div class="container">
+                <table id="table" border="1" cellpadding = "5"
+                    <thead>
+                        <tr>
+                            <th width = "30%">Chart Name</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody><tr>
+                    <td> GL Subledger not to transfer GL </td>
+                    <td class="chrt_desc">This scorecard offers a comparison between the total receipts recorded in the Accounts Receivables for the current fiscal period and the prior period.
+                        It provides a clear view of how the numbers.</td>
+                </tr><tr>
+                    <td> GL Unposted Journal period wise </td>
+                    <td class="chrt_desc">GL Unposted Journal period wise</td>
+                </tr></tbody>
+        </table>
+    </div>
+     </div>
+    </div>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+    function formatText(element) {
+        element.innerHTML = element.innerHTML.replace(/\n/g, '<br>');
+    }
+
+    const descriptions = document.querySelectorAll('.dashboard-description');
+    descriptions.forEach(formatText);
+
+    const chartDescriptions = document.querySelectorAll('.chrt_desc');
+    chartDescriptions.forEach(formatText);
+});
+
+</script>
+
+
+</html>
+
+
+

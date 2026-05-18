@@ -1,0 +1,121 @@
+set define off;
+set serveroutput on;
+DECLARE
+html_output  CLOB;
+css_output clob;
+file_handle  UTL_FILE.FILE_TYPE;
+     CURSOR dashboard_cursor IS
+        SELECT distinct d.dashboard_name,d.title, d.description from dashboards d where 1=1
+        and d.dashboard_name IN COALESCE(null, d.dashboard_name) 
+        and d.description is not null fetch first 2 row only;
+    CURSOR chart_cursor IS
+        SELECT d.dashboard_name, a.chart_name, a.description
+        FROM charts a
+        JOIN dashboard_details dd ON dd.chart_id = a.chart_id
+        JOIN dashboards d ON d.dashboard_id = dd.dashboard_id
+        WHERE d.dashboard_name IN COALESCE(null, d.dashboard_name);
+
+    dashboard_name_prev VARCHAR2(255) := '';
+BEGIN
+DBMS_OUTPUT.ENABLE(1000000000);
+/*
+-- creating a directory where the file will be saved
+EXECUTE IMMEDIATE 'CREATE OR REPLACE DIRECTORY my_dir AS "/home/oracle/Documents/Sofiya"';
+-- Grant necessary privileges to the user
+EXECUTE IMMEDIATE 'GRANT READ, WRITE ON DIRECTORY my_dir TO XXSPLASH_885';
+*/
+css_output :='
+#heading{
+    /* border: 2px solid; */
+    height: 100px;
+    width: 100%;
+    text-align: center;
+    
+}
+#heading h1{
+    font-size: 40px;
+}
+/* .container{
+
+} */
+
+#table{
+    width: 90%;
+    margin: auto;
+    /* color: purple; */
+    border-radius: 5px;
+}
+#table tr{
+    border: none;
+}
+';
+
+    -- Open the file for writing
+    file_handle := UTL_FILE.FOPEN('MY_DIR', 'style.css', 'w', 32767);
+
+    -- Write the css content to the file
+   UTL_FILE.PUT(file_handle, css_output);
+   
+   -- Close the file
+   UTL_FILE.FCLOSE(file_handle);
+   
+-- Initialize HTML content
+html_output:='<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    ';
+    -- Open the file for writing
+    file_handle := UTL_FILE.FOPEN('MY_DIR', 'dashboard_report.html', 'w', 32767);
+    -- Open cursor
+    FOR dash_rec IN dashboard_cursor LOOP
+        html_output:=(html_output||' <div id="heading">
+        <h1>'||dash_rec.dashboard_name||'</h1></div>');
+        html_output:=(html_output||' <p> '||COALESCE(dash_rec.description, 'This is dashboard description')||' </p>');
+        html_output:=(html_output||'<h2>'||dash_rec.title||'</h2>
+        <div class="container">
+        <table id="table" border="1" cellpadding = "5"
+            <thead>
+                <tr>
+                    <th>Chart Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>');
+            FOR chart_rec IN chart_cursor LOOP
+                IF 
+                    chart_rec.dashboard_name = dash_rec.dashboard_name THEN
+                    html_output:=(html_output||'<tr>
+                    <td>'||' '||chart_rec.chart_name ||' </td>
+                    <td>'||chart_rec.description ||'</td>
+                </tr>');
+                END IF;        
+            END LOOP;
+            html_output:=(html_output||'</tbody>
+        </table>
+    </div>');
+    END LOOP;
+    html_output:=(html_output||'
+    </body>
+</html>');
+--DBMS_OUTPUT.PUT_LINE(html_output);
+ -- Write the HTML content to the file
+   UTL_FILE.PUT(file_handle, html_output);
+   
+   -- Close the file
+   UTL_FILE.FCLOSE(file_handle);
+EXCEPTION
+   WHEN OTHERS THEN
+      -- Handle exceptions and ensure the file is closed
+      IF UTL_FILE.IS_OPEN(file_handle) THEN
+         UTL_FILE.FCLOSE(file_handle);
+      END IF;
+      RAISE;
+END;
+/
+--SELECT * FROM ALL_DIRECTORIES WHERE DIRECTORY_NAME = 'MY_DIR';

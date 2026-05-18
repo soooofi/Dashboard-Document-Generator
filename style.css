@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+    padding: 0%;
+    margin: 0%;
+    /* font-family: Verdana, Geneva, Tahoma, sans-serif; */
+    
+   }
+  
+
+   #heading{
+       /* border: 2px solid; */
+       height: 100px;
+       width: 100%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       /* background-color: #f6f8fa; */
+       
+   }
+    h1,h2{
+       /* font-size: 40px; */
+       font-family: "Ubuntu", sans-serif;
+     font-weight: 700;
+     font-style: normal;
+     color: #3b3b3b;
+   
+   }
+   #description{
+       /* border: 2px solid; */
+       width: 90%;
+       margin: auto;
+       color: #3b3b3b;
+       font-family:  "Open Sans", sans-serif;
+   }
+   #dashboard-description{
+       color: #3b3b3b;
+       font-family:  "Open Sans", sans-serif;
+   }
+   
+   #tab{
+       /* border: 2px solid; */
+       height: 70px;
+       display: flex;
+       align-items: center;
+       justify-content: flex-start;
+       margin-left: 5%;
+   }
+   
+   #table{
+       
+       width: 90%;
+       margin: auto;
+       border-radius: 5px;
+       /* background-color: #ecf0f1; */
+       border-color: #3b3b3b;
+       
+   }
+   
+   #table tbody tr:nth-child(even) {
+       background-color: #f2f2f2; /* Light gray */
+   }
+   
+   #table tbody tr:nth-child(odd) {
+       background-color: #ffffff; /* White */
+   }
+   
+   th{
+       font-family: "Ubuntu", sans-serif;
+     font-weight: 700;
+     font-style: normal;
+     color: #3b3b3b;
+       padding: 10px;
+       background-color: #a29bfe;
+   }
+   td{
+       color: #3b3b3b;
+       font-family:  "Open Sans", sans-serif;
+       padding: 20px;
+   }
+ 
+   @media print {
+       table {
+           page-break-inside: auto;
+           border-collapse: collapse;
+       }
+       tr {
+           page-break-inside: avoid;
+           page-break-after: auto;
+       }
+       thead {
+           display: table-header-group;
+       }
+       tfoot {
+           display: table-footer-group;
+       }
+   }
+
+   /* #print-header {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    right: 0;
+    height: 100px;
+    width: 100%;
+    background-color: #fff;   
+} */
+#print-header img{
+    height: 70px;   
+    
+    margin-left: 5%; 
+}
+   
+   
+   @media print {
+    @page {
+        margin-top: 50px; 
+        margin-bottom: 50px;/* Adjust margins as needed */
+
+    }
+    /* body #content-container{
+        page-break-inside:auto;
+    } */
+    /* #heading{
+        page-break-before: always; 
+    } */
+
+    #print-header{
+        page-break-before: always; 
+    }
+ 
+    
+
+}
+
+   
